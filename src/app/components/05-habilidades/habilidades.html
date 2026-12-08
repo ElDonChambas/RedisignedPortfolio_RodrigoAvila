@@ -1,22 +1,22 @@
-<section class="px-6 py-20 bg-[#0B0A10]">
+<section class="px-6 py-20 bg-[#F8FAFC] dark:bg-[#0F172A]">
   <div class="max-w-5xl mx-auto">
     
-    <h2 class="mb-16 text-3xl font-bold text-center text-white md:text-4xl">
-      Mis Habilidades Técnicas
+    <h2 class="mb-16 text-3xl font-bold text-center text-[#0F172A] dark:text-[#F8FAFC] md:text-4xl">
+      {{ langService.t().HABILIDADES.titulo }}
     </h2>
 
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 md:gap-6">
       
       <div *ngFor="let hab of habilidades" 
-           class="flex flex-col items-center justify-center p-6 transition-all duration-300 border bg-[#151320] border-gray-800/80 rounded-2xl hover:-translate-y-1 hover:border-purple-500/50 hover:shadow-lg hover:shadow-purple-900/20 group">
+           class="flex flex-col items-center justify-center p-6 transition-all duration-300 border bg-[#FFFFFF] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] rounded-2xl hover:-translate-y-1 hover:border-[#2563EB] dark:hover:border-[#3B82F6] hover:shadow-lg hover:shadow-[#2563EB]/10 dark:hover:shadow-[#3B82F6]/20 group">
         
-        <div class="flex items-center justify-center w-16 h-16 mb-4 transition-colors border bg-[#0B0A10] border-gray-800/50 rounded-2xl group-hover:border-gray-700">
+        <div class="flex items-center justify-center w-16 h-16 mb-4 transition-colors border bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155] rounded-2xl group-hover:border-[#2563EB]/50 dark:group-hover:border-[#3B82F6]/50">
           
           <span *ngIf="hab.tipo === 'texto'" class="text-2xl font-bold {{ hab.color }}">
             {{ hab.valor }}
           </span>
 
-          <img *ngIf="hab.tipo === 'imagen'" [src]="hab.valor" [alt]="hab.nombre" class="object-contain w-8 h-8">
+          <img *ngIf="hab.tipo === 'imagen'" [src]="hab.valor" [alt]="langService.t().HABILIDADES.items[hab.key]" class="object-contain w-8 h-8">
 
           <ng-container *ngIf="hab.tipo === 'icono'" [ngSwitch]="hab.valor">
             
@@ -50,7 +50,7 @@
           </ng-container>
         </div>
         
-        <span class="text-sm font-medium text-gray-300">{{ hab.nombre }}</span>
+        <span class="text-sm font-medium text-[#475569] dark:text-[#94A3B8]">{{ langService.t().HABILIDADES.items[hab.key] }}</span>
       </div>
 
     </div>

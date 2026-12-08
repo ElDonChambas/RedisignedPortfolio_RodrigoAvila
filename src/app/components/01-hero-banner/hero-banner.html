@@ -1,40 +1,38 @@
-<section class="relative flex items-center justify-center min-h-screen px-6 py-20 overflow-hidden bg-[#0B0A10]">
+<section class="relative flex items-center justify-center min-h-screen px-6 py-20 overflow-hidden bg-[#F8FAFC] dark:bg-[#0F172A]">
 
-  <div class="absolute top-[-10%] right-[10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute top-[-10%] right-[10%] w-[500px] h-[500px] bg-[#2563EB]/10 dark:bg-[#3B82F6]/20 rounded-full blur-[120px] pointer-events-none"></div>
 
   <div class="relative z-10 flex flex-col md:flex-row w-full max-w-6xl items-center gap-12 md:gap-20">
 
     <div class="flex flex-col gap-6 w-full text-center md:text-left md:max-w-xl order-2 md:order-1 items-center md:items-start">
 
-      <h1 class="text-4xl font-bold leading-tight md:text-5xl lg:text-6xl text-white">
-        Hola, soy <br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+      <h1 class="text-4xl font-bold leading-tight md:text-5xl lg:text-6xl text-[#0F172A] dark:text-[#F8FAFC]">
+        {{ langService.t().HERO_BANNER.saludo }} <br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-blue-500 to-indigo-500 dark:from-[#3B82F6] dark:via-sky-400 dark:to-indigo-400">
           Rodrigo Salvador <br> Ávila Aguilar
         </span>
       </h1>
 
-      <h2 class="text-xl font-semibold text-gray-300 md:text-2xl">
-        Ingeniería en Desarrollo de Software & <br> Especialista en E-commerce
+      <h2 class="text-xl font-semibold text-[#475569] dark:text-[#94A3B8] md:text-2xl">
+        {{ langService.t().HERO_BANNER.rolLinea1 }} <br> {{ langService.t().HERO_BANNER.rolLinea2 }}
       </h2>
 
-      <p class="text-sm leading-relaxed text-gray-400 md:text-base max-w-[550px]">
-        Estudiante avanzado con fuerte enfoque en soluciones robustas y escalables.
-        Apasionado por el desarrollo de software con experiencia en Angular, Node.js y TypeScript.
-        Combino esta formación con experiencia continua en optimización y rendimiento de e-commerce para elevar la experiencia del usuario.
+      <p class="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8] md:text-base max-w-[550px]">
+        {{ langService.t().HERO_BANNER.descripcion }}
       </p>
 
       <div class="flex flex-col md:flex-row flex-wrap gap-4 mt-4 items-center md:items-start justify-center md:justify-start w-full">
-        <div class="flex items-center gap-3 px-4 py-2.5 text-sm border rounded-xl bg-[#151320] border-gray-700/50 hover:border-purple-500/50 transition-colors w-full md:w-auto">
+        <div class="flex items-center gap-3 px-4 py-2.5 text-sm border rounded-xl bg-[#FFFFFF] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#3B82F6] transition-colors w-full md:w-auto">
           <span class="text-xl">👨‍💻</span>
-          <span class="text-white">Desarrollador Full-Stack</span>
+          <span class="text-[#0F172A] dark:text-[#F8FAFC]">{{ langService.t().HERO_BANNER.badgeFullStack }}</span>
         </div>
-        <div class="flex items-center gap-3 px-4 py-2.5 text-sm border rounded-xl bg-[#151320] border-gray-700/50 hover:border-purple-500/50 transition-colors w-full md:w-auto">
+        <div class="flex items-center gap-3 px-4 py-2.5 text-sm border rounded-xl bg-[#FFFFFF] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#3B82F6] transition-colors w-full md:w-auto">
           <span class="text-xl">🛒</span>
-          <span class="text-white">Optimización E-commerce</span>
+          <span class="text-[#0F172A] dark:text-[#F8FAFC]">{{ langService.t().HERO_BANNER.badgeEcommerce }}</span>
         </div>
-        <div class="flex items-center gap-3 px-4 py-2.5 text-sm border rounded-xl bg-[#151320] border-gray-700/50 hover:border-purple-500/50 transition-colors w-full md:w-auto">
+        <div class="flex items-center gap-3 px-4 py-2.5 text-sm border rounded-xl bg-[#FFFFFF] dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#3B82F6] transition-colors w-full md:w-auto">
           <span class="text-xl">📜</span>
-          <span class="text-white">Certificaciones Verificadas</span>
+          <span class="text-[#0F172A] dark:text-[#F8FAFC]">{{ langService.t().HERO_BANNER.badgeCertificaciones }}</span>
         </div>
       </div>
 
@@ -42,9 +40,9 @@
 
     <div class="flex justify-center md:justify-end w-full md:w-auto order-1 md:order-2 items-center">
       <div class="relative group">
-         <div class="absolute -inset-2 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full blur-lg opacity-90 group-hover:opacity-100 transition duration-500"></div>
+         <div class="absolute -inset-2 bg-gradient-to-r from-[#2563EB] to-indigo-600 dark:from-[#3B82F6] dark:to-indigo-500 rounded-full blur-lg opacity-90 group-hover:opacity-100 transition duration-500"></div>
 
-         <div class="relative w-64 h-64 md:w-80 md:h-80 overflow-hidden border-4 border-[#0B0A10] rounded-full bg-gray-800 flex items-center justify-center">
+         <div class="relative w-64 h-64 md:w-80 md:h-80 overflow-hidden border-4 border-[#F8FAFC] dark:border-[#0F172A] rounded-full bg-[#FFFFFF] dark:bg-[#1E293B] flex items-center justify-center">
 
             <img src="perfil.png" alt="Rodrigo Ávila" class="object-cover w-full h-full">
 

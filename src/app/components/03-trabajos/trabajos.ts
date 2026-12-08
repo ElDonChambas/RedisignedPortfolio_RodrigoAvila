@@ -1,5 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {
+  CategoriaTrabajo,
+  LanguageService,
+  ProyectoId,
+} from '../../services/language.service';
+
+export interface ProyectoItem {
+  id: ProyectoId;
+  categoria: Exclude<CategoriaTrabajo, 'all'>;
+  imagenes: string[];
+  tecnologias: string[];
+}
 
 @Component({
   selector: 'app-trabajos',
@@ -9,78 +21,84 @@ import { CommonModule } from '@angular/common';
   styleUrl: './trabajos.css',
 })
 export class Trabajos {
-  categorias = ['Todos', 'Full-Stack', 'E-commerce', 'Aplicaciones', 'Backend'];
-  categoriaActiva = 'Todos';
+  readonly langService = inject(LanguageService);
 
-  proyectoSeleccionado: any = null;
+  categorias: CategoriaTrabajo[] = ['all', 'fullstack', 'ecommerce', 'apps', 'backend'];
+  categoriaActiva: CategoriaTrabajo = 'all';
+
+  proyectoSeleccionado: ProyectoItem | null = null;
   imagenActualIndex: number = 0;
 
-  proyectos = [
+  proyectos: ProyectoItem[] = [
     {
-      titulo: 'Optimización E-commerce (Shopify)',
-      empresa: 'Palomo 1953',
-      descripcionCorta: 'Sistema de notificaciones para pre-órdenes y backorder.',
-      descripcionLarga: 'Desarrollo e implementación de un sistema personalizado de notificaciones de "backorder" y pre-órdenes en la tienda de Shopify usando Liquid. La lógica permite mostrar tiempos de envío específicos basados en los límites de producción de fábrica y los niveles de inventario en tiempo real.',
-      categoria: 'E-commerce',
+      id: 'palomo',
+      categoria: 'ecommerce',
       imagenes: ['/Palomo1953/foto1.jpg', 'Palomo1953/foto2.jpg', 'Palomo1953/foto3.jpg'],
-      tecnologias: ['Shopify', 'Liquid', 'JavaScript']
+      tecnologias: ['Shopify', 'Liquid', 'JavaScript'],
     },
     {
-      titulo: 'Huellitas Seguras',
-      empresa: 'Producto Final (MVP)',
-      descripcionCorta: 'Aplicación para recordatorios de citas y vacunas de mascotas.',
-      descripcionLarga: 'Producto final enfocado directamente en la experiencia del usuario. Es una aplicación (MVP) diseñada para enviar recordatorios precisos y oportunos a los dueños de mascotas sobre calendarios de vacunación y próximas citas veterinarias.',
-      categoria: 'Aplicaciones',
+      id: 'huellitas',
+      categoria: 'apps',
       imagenes: ['assets/proyecto-huellitas.jpg'],
-      tecnologias: ['Angular', 'Node.js', 'SQL']
+      tecnologias: ['Angular', 'Node.js', 'SQL'],
     },
     {
-      titulo: 'Chatbot Multi-Tienda (Búsqueda Inteligente)',
-      empresa: 'Mercado Salvadoreño',
-      descripcionCorta: 'Motor de búsqueda con tolerancia a errores ortográficos.',
-      descripcionLarga: 'Implementación de un chatbot con navegación por grafos y mecanismos de fallback local. Destaca la integración del algoritmo de distancia de Levenshtein en los módulos ChatFacade y SearchEngine para manejar eficientemente errores ortográficos y sinónimos de los usuarios.',
-      categoria: 'Full-Stack',
+      id: 'chatbot',
+      categoria: 'fullstack',
       imagenes: ['assets/proyecto-chatbot.jpg'],
-      tecnologias: ['Node.js', 'TypeScript', 'NLP']
+      tecnologias: ['Node.js', 'TypeScript', 'NLP'],
     },
     {
-      titulo: 'Módulos de Acceso Privado E-commerce',
-      empresa: 'Proyectos Varios',
-      descripcionCorta: 'Customización avanzada de vistas privadas en tiendas online.',
-      descripcionLarga: 'Desarrollo de interfaces de usuario para portales de clientes, aplicando restricciones de acceso, gestión de sesiones y personalización profunda de la experiencia post-compra sin depender de aplicaciones de terceros.',
-      categoria: 'E-commerce',
+      id: 'modulos',
+      categoria: 'ecommerce',
       imagenes: ['assets/proyecto-modulos.jpg'],
-      tecnologias: ['Liquid', 'CSS3', 'HTML5']
-    }
+      tecnologias: ['Liquid', 'CSS3', 'HTML5'],
+    },
+    {
+      id: 'calcKROK',
+      categoria: 'backend',
+      imagenes: ['assets/proyecto-modulos.jpg'],
+      tecnologias: ['Python', 'TKinter'],
+    },
+    {
+      id: 'creemosvideojuegos',
+      categoria: 'frontend',
+      imagenes: ['assets/proyecto-modulos.jpg'],
+      tecnologias: ['HTML', 'CSS'],
+    },
   ];
 
-  filtrarCategoria(categoria: string) {
+  filtrarCategoria(categoria: CategoriaTrabajo) {
     this.categoriaActiva = categoria;
   }
 
-  debeMostrarse(categoriaProyecto: string): boolean {
-    return this.categoriaActiva === 'Todos' || this.categoriaActiva === categoriaProyecto;
+  debeMostrarse(categoriaProyecto: Exclude<CategoriaTrabajo, 'all'>): boolean {
+    return this.categoriaActiva === 'all' || this.categoriaActiva === categoriaProyecto;
   }
 
-  abrirModal(proyecto: any) {
+  abrirModal(proyecto: ProyectoItem) {
     this.proyectoSeleccionado = proyecto;
+    this.imagenActualIndex = 0;
     document.body.style.overflow = 'hidden';
   }
 
-  cerrarModal(){
+  cerrarModal() {
     this.proyectoSeleccionado = null;
     document.body.style.overflow = 'auto';
   }
-  
+
   siguienteImagen() {
     if (this.proyectoSeleccionado) {
-      this.imagenActualIndex = (this.imagenActualIndex + 1) % this.proyectoSeleccionado.imagenes.length;
+      this.imagenActualIndex =
+        (this.imagenActualIndex + 1) % this.proyectoSeleccionado.imagenes.length;
     }
   }
 
   anteriorImagen() {
     if (this.proyectoSeleccionado) {
-      this.imagenActualIndex = (this.imagenActualIndex - 1 + this.proyectoSeleccionado.imagenes.length) % this.proyectoSeleccionado.imagenes.length;
+      this.imagenActualIndex =
+        (this.imagenActualIndex - 1 + this.proyectoSeleccionado.imagenes.length) %
+        this.proyectoSeleccionado.imagenes.length;
     }
   }
 }

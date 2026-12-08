@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { LanguageService } from '../../services/language.service';
+
 @Component({
   selector: 'app-hero-banner',
   standalone: true, 
@@ -8,9 +10,5 @@ import { CommonModule } from '@angular/common';
   styleUrl: './hero-banner.css',
 })
 export class HeroBanner {
-  activeLanguage = 'ES';
-
-  changeLanguage(lang: string) {
-    this.activeLanguage = lang;
-  }
+  readonly langService = inject(LanguageService);
 }

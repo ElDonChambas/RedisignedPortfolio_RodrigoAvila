@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ThemeService } from '../../services/theme.service';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-navbar',
@@ -8,6 +10,9 @@ import { CommonModule } from '@angular/common';
   templateUrl: './navbar.html',
 })
 export class Navbar {
+  readonly themeService = inject(ThemeService);
+  readonly langService = inject(LanguageService);
+
   // Lógica del menú móvil
   isMenuOpen = false;
 
@@ -20,12 +25,5 @@ export class Navbar {
   closeMenu() {
     this.isMenuOpen = false;
     document.body.style.overflow = 'auto';
-  }
-
-  // Lógica del selector de idiomas
-  activeLanguage = 'ES';
-
-  changeLanguage(lang: string) {
-    this.activeLanguage = lang;
   }
 }

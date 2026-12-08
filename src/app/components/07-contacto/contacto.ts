@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-contacto',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './contacto.css',
 })
 export class Contacto {
-
+  readonly langService = inject(LanguageService);
 }
